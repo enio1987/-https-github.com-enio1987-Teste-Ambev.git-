@@ -21,5 +21,18 @@ describe('Pagina de Cadastro', () => {
     cy.wait(2000)
   });
 
+  it('Cadastro ja utilizado', () => {
+    cy.cadastro('Peter Quill', 'peter.quill@marvel.com.br', 'hibrido');
+    cy.get('.alert > :nth-child(2)').should('have.text', 'Este email já está sendo usado');
+    cy.wait(2000)
+  });
+
+  it('Cadastrar como adm já cadastrado', () => {
+    cy.cadastroadm('Doctor Doom', 'doom@marvel.com.br', 'human');
+    cy.get('.alert > :nth-child(2)').should('have.text', 'Este email já está sendo usado');
+    cy.wait(2000)
+  });
+
+
 });
 
