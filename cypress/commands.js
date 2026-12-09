@@ -67,3 +67,13 @@ Cypress.Commands.add('cadastro', (nome, email, password)=> {
     cy.get('[data-testid="password"]').type(password).as('Digitar password')
     cy.get('[data-testid="cadastrar"]').click().as('terminar o cadastro')
 })
+
+Cypress.Commands.add('cadastroadm', (nome, email, password)=> {
+    cy.get('[data-testid="cadastrar"]').click().as('Clicar no botão de Cadastro')
+    cy.get('.font-robot').should('have.text', 'Cadastro')
+    cy.get('[data-testid="nome"]').type(nome).as('Digitar nome')
+    cy.get('[data-testid="email"]').type(email).as('Digitar email')
+    cy.get('[data-testid="password"]').type(password).as('Digitar password')
+    cy.get('[data-testid="checkbox"]').click()
+    cy.get('[data-testid="cadastrar"]').click().as('terminar o cadastro')
+})
