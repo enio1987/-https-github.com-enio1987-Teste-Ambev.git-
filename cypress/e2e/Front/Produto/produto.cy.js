@@ -39,4 +39,10 @@ describe('Acesso aos Produtos', () => {
     cy.maislistadeprodutos();
   });
 
+  it('Limpar produtos da listagem', () => {
+    fazerLogin();
+    cy.listadeprodutos();
+    cy.limparprodutos();
+  });
+
 });
