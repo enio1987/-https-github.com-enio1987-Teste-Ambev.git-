@@ -95,3 +95,11 @@ Cypress.Commands.add('verdetalhesdoproduto', ()=> {
     cy.wait(2000)
     cy.get('[data-testid="voltarHome"]').click()
 })
+
+Cypress.Commands.add('listadeprodutos', ()=> {
+    cy.get(':nth-child(1) > .card-body > div > [href="/minhaListaDeProdutos"] > [data-testid="adicionarNaLista"]').click()
+    cy.get('[data-testid="adicionar carrinho"]').click().as('Adicionar produtos na Lista de Compras')
+    cy.get('[data-testid="lista-de-compras"]').click().as('Acessar Lista de Compras')
+    cy.wait(2000)
+    cy.get('[data-testid="paginaInicial"]').click().as('Voltar para Pagina Inicial')
+})
