@@ -24,4 +24,9 @@ describe('Acesso aos Produtos', () => {
     });
   });
 
+   it('Ver detalhes do produto', () => {
+    fazerLogin();
+    cy.verdetalhesdoproduto();
+  });
+
 });
