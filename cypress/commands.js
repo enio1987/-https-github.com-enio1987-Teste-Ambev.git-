@@ -77,3 +77,9 @@ Cypress.Commands.add('cadastroadm', (nome, email, password)=> {
     cy.get('[data-testid="checkbox"]').click()
     cy.get('[data-testid="cadastrar"]').click().as('terminar o cadastro')
 })
+
+Cypress.Commands.add('buscarproduto', (produto)=> {
+    cy.get('[data-testid="pesquisar"]').type(produto)
+    cy.get('[data-testid="botaoPesquisar"]').click().as('Produto Encontrado')
+    cy.wait(2000)
+})
