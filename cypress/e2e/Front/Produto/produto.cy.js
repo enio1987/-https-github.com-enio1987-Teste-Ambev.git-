@@ -34,4 +34,9 @@ describe('Acesso aos Produtos', () => {
     cy.listadeprodutos();
   });
 
+  it('Aumentar o contador do Produto', () => {
+    fazerLogin();
+    cy.maislistadeprodutos();
+  });
+
 });
