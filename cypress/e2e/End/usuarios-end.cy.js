@@ -52,6 +52,19 @@ describe('API ServeRest - Usuários e Login', () => {
     });
   });
 
+   it('Deve retornar 400 ao enviar corpo inválido no login', () => {
+    cy.request({
+      method: 'POST',
+      url: `${baseUrl}/login`,
+      failOnStatusCode: false,
+      body: {
+        email: 'email-invalido',
+      },
+    }).then((res) => {
+      expect(res.status).to.eq(400);
+    });
+  });
+
   after(() => {
     if (usuarioId) {
       cy.request({
