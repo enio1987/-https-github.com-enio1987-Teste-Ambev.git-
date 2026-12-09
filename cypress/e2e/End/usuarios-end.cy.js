@@ -26,7 +26,7 @@ describe('API ServeRest - Usuários e Login', () => {
         method: 'POST',
         url: `${baseUrl}/login`,
         body: {
-          email: usuarioTeste.email,
+          email: usuarioTestgite.email,
           password: usuarioTeste.password,
         },
       }).then((resLogin) => {
@@ -34,6 +34,21 @@ describe('API ServeRest - Usuários e Login', () => {
         expect(resLogin.body.message).to.eq('Login realizado com sucesso');
         expect(resLogin.body.authorization).to.be.a('string').and.not.be.empty;
       });
+    });
+  });
+
+  it('Deve retornar 401 ao tentar login com senha inválida', () => {
+    cy.request({
+      method: 'POST',
+      url: `${baseUrl}/login`,
+      failOnStatusCode: false,
+      body: {
+        email: usuarioTeste.email,
+        password: 'senha_errada',
+      },
+    }).then((res) => {
+      expect(res.status).to.eq(401);
+      expect(res.body.message).to.eq('Email e/ou senha inválidos');
     });
   });
 
