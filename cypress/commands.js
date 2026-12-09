@@ -114,3 +114,8 @@ Cypress.Commands.add('maislistadeprodutos', ()=> {
     cy.get('[data-testid="lista-de-compras"]').click().as('Acessar Lista de Compras')
     cy.wait(2000)
 })
+
+Cypress.Commands.add('limparprodutos', ()=> {
+    cy.get('[data-testid="lista-de-compras"]').click().as('Acessar Lista de Compras')
+    cy.get('[data-testid="limparLista"]').click().as('Limpar o Produto')
+})
