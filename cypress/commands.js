@@ -83,3 +83,15 @@ Cypress.Commands.add('buscarproduto', (produto)=> {
     cy.get('[data-testid="botaoPesquisar"]').click().as('Produto Encontrado')
     cy.wait(2000)
 })
+
+Cypress.Commands.add('verdetalhesdoproduto', ()=> {
+    cy.get('[href="/detalhesProduto/iazOxDaeavrQ77Rw"] > .card-link').click()
+    cy.wait(2000)
+    cy.get('[data-testid="voltarHome"]').click()
+    cy.get('[href="/detalhesProduto/BeeJh5lz3k6kSIzA"] > .card-link').click()
+    cy.wait(2000)
+    cy.get('[data-testid="voltarHome"]').click()
+    cy.get('[href="/detalhesProduto/K6leHdftCeOJj8BJ"] > .card-link').click()
+    cy.wait(2000)
+    cy.get('[data-testid="voltarHome"]').click()
+})
