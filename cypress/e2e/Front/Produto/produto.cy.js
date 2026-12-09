@@ -29,4 +29,9 @@ describe('Acesso aos Produtos', () => {
     cy.verdetalhesdoproduto();
   });
 
+  it('Adicionar dentro da lista de produto', () => {
+    fazerLogin();
+    cy.listadeprodutos();
+  });
+
 });
