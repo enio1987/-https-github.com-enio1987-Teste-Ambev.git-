@@ -26,7 +26,7 @@ describe('API ServeRest - Usuários e Login', () => {
         method: 'POST',
         url: `${baseUrl}/login`,
         body: {
-          email: usuarioTestgite.email,
+          email: usuarioTeste.email,
           password: usuarioTeste.password,
         },
       }).then((resLogin) => {
