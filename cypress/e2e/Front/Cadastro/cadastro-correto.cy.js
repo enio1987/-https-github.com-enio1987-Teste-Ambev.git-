@@ -27,6 +27,14 @@ describe('Pagina de Cadastro', () => {
     cy.wait(2000)
   });
 
+  it('Preencher os campos dos usuarios corretamente para cadastrar um novo usuario', () => {
+    const { nome, email } = gerarUsuarioUnico('Enio', 'enio.lourenco');
+
+    cy.cadastro(nome, email, 'human');
+    cy.get('.alert-link').should('have.text', 'Cadastro realizado com sucesso');
+    cy.wait(2000)
+  });
+
   it('Cadastrar como adm já cadastrado', () => {
     cy.cadastroadm('Doctor Doom', 'doom@marvel.com.br', 'human');
     cy.get('.alert > :nth-child(2)').should('have.text', 'Este email já está sendo usado');
