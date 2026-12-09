@@ -1,5 +1,7 @@
 {
   "devDependencies": {
-    "cypress": "^16.5.1"
+    "allure-cypress": "^3.16.0",
+    "cypress": "^16.5.1",
+    "mochawesome": "^8.1.1"
   }
 }
